@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: config-server
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info,probes,health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+server:
+  port: 8888
