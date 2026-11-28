@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: config-server
+
+  autoconfigure:
+    exclude:
+      - org.springframework.cloud.vault.config.VaultAutoConfiguration
+
+#  cloud:
+#    config:
+#      server:
+#        git:
+#          uri: https://github.com/Menelis/appointment_system-config.git
+#        default-label: test
