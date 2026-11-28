@@ -2,7 +2,6 @@ spring:
   application:
     name: config-server
 
-
 management:
   endpoints:
     web:
