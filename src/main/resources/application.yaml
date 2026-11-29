@@ -1,6 +1,30 @@
 spring:
   application:
     name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          search-paths:
+            - "{application}"
+            - "services/{application}"
+
+
+
+#  cloud:
+#    config:
+#      server:
+#        # Vault integration
+#        vault:
+#          host: localhost
+#          port: 8200
+#          scheme: http
+#          authentication: TOKEN
+#          token: ${VAULT_TOKEN:root-dev-token}
+#          backend: secret
+#          kv-version: 2
+#          enable-label: true
+#          default-key: appointment-system/shared
 
 management:
   endpoints:
@@ -19,3 +43,8 @@ management:
 
 server:
   port: 8888
+
+logging:
+  level:
+    org.springframework.cloud.config.server: DEBUG
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
